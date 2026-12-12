@@ -6,6 +6,12 @@ export const DEFAULT_LOCALE: AppLocale = 'es'
 export const COUNTRY_CODES = ['mx', 'cr', 'pa'] as const
 export type CountryCode = (typeof COUNTRY_CODES)[number]
 
+/**
+ * Countries whose domain is connected and serving. The `.com` gateway, country switcher, geo banner,
+ * footer and hreflang only point to these. Add `'cr'` once cientoonce.cr is bought and connected in Vercel.
+ */
+export const LIVE_COUNTRIES: readonly CountryCode[] = ['mx', 'pa']
+
 export type CountryConfig = {
   code: CountryCode
   domain: string
@@ -58,6 +64,10 @@ export const GEO_COOKIE = 'iho_geo'
 
 export function isCountryCode(value: unknown): value is CountryCode {
   return typeof value === 'string' && (COUNTRY_CODES as readonly string[]).includes(value)
+}
+
+export function isLiveCountry(value: unknown): value is CountryCode {
+  return isCountryCode(value) && LIVE_COUNTRIES.includes(value)
 }
 
 export function isLocale(value: unknown): value is AppLocale {

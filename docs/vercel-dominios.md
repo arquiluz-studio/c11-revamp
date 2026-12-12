@@ -11,7 +11,11 @@ El sitio decide el país por el dominio. En Vercel va un solo proyecto, y los do
 
 La URL pública no lleva el país en la ruta. `https://www.cientoonce.com.pa/proyectos` es Panamá; `https://www.cientoonce.com.mx/en/projects` es México en inglés. El segmento `[country]` es un rewrite interno. El apex de cada país (`cientoonce.com.pa`, `cientoonce.cr`, …) no sirve el sitio: redirige a su `www`.
 
-`www.cientoonce.com` tampoco sirve una sede. Responde 302 según `x-vercel-ip-country`: Costa Rica va a `www.cientoonce.cr`, Panamá a `www.cientoonce.com.pa`, y cualquier otra IP (México incluida) a `www.cientoonce.com.mx`. Conserva la ruta.
+`www.cientoonce.com` tampoco sirve una sede. Responde 302 según `x-vercel-ip-country`: Panamá va a `www.cientoonce.com.pa`, y cualquier otra IP (México incluida) a `www.cientoonce.com.mx`. Conserva la ruta.
+
+Solo se redirige a los países de `LIVE_COUNTRIES` en `config/countries.ts` (hoy `mx` y `pa`). Esa misma lista decide qué países aparecen en el selector, el footer, el aviso de geolocalización y los hreflang. Costa Rica queda fuera hasta comprar `cientoonce.cr`: las IPs de Costa Rica van a México.
+
+**Para activar Costa Rica:** compra `cientoonce.cr`, agrégalo en Vercel y el DNS (pasos 1 y 2), y cuando marque *Valid Configuration* agrega `'cr'` a `LIVE_COUNTRIES` y despliega.
 
 ## 1. Un proyecto, los dominios
 

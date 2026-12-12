@@ -10,6 +10,7 @@ import {
   defaultCountry,
   isCountryCode,
   isGatewayHost,
+  isLiveCountry,
   isProductionDomain,
   stripPort,
   type CountryCode,
@@ -32,7 +33,7 @@ function detectedGeo(request: NextRequest, allowQuery: boolean): string | null {
 }
 
 function gatewayCountry(geo: string | null): CountryCode {
-  return geo === 'cr' || geo === 'pa' ? geo : HEADQUARTERS
+  return isLiveCountry(geo) ? geo : HEADQUARTERS
 }
 
 /** Sends the bare `.com` (and local `localhost`) to the country site, keeping the path. */

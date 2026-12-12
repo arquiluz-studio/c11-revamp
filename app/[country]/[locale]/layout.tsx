@@ -3,7 +3,7 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 import { preload } from 'react-dom'
 import { GeoBanner } from '@/components/site/GeoBanner'
-import { COUNTRIES, COUNTRY_CODES, countryOrigin, htmlLang } from '@/config/countries'
+import { COUNTRIES, LIVE_COUNTRIES, countryOrigin, htmlLang } from '@/config/countries'
 import { resolveSiteParams, siteStaticParams, type SiteParams } from '@/lib/site-params'
 import '../../globals.css'
 
@@ -30,7 +30,7 @@ export default async function SiteLayout({ children, params }: { children: React
       <body>
         <NextIntlClientProvider>
           {children}
-          <GeoBanner current={country} countries={[...COUNTRY_CODES]} />
+          <GeoBanner current={country} countries={[...LIVE_COUNTRIES]} />
         </NextIntlClientProvider>
       </body>
     </html>

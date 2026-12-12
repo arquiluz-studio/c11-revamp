@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import {
-  COUNTRY_CODES,
   DEFAULT_LOCALE,
   HEADQUARTERS,
+  LIVE_COUNTRIES,
   LOCALES,
   countryOrigin,
   htmlLang,
@@ -21,7 +21,7 @@ export function localizedUrl(country: CountryCode, locale: AppLocale, href: Href
  * hreflang alternates for every country × locale where the page exists, plus x-default (HQ, Spanish).
  * `canonical` always points to the current country's own domain.
  */
-export function buildAlternates({ href, country, locale, availableIn = [...COUNTRY_CODES] }: {
+export function buildAlternates({ href, country, locale, availableIn = LIVE_COUNTRIES }: {
   /** A function when the path differs per locale (localized slugs). */
   href: Href | ((locale: AppLocale) => Href)
   country: CountryCode
